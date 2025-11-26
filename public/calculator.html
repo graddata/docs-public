@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор сложения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            color: #333;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .result-container.show {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .result-container.show .result-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .result-container.show .result-value {
+            color: white;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .result-container.animate {
+            animation: pulse 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Калькулятор сложения</h1>
+
+        <div class="input-group">
+            <label for="number1">Первое число:</label>
+            <input type="number" id="number1" placeholder="Введите первое число" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="number2">Второе число:</label>
+            <input type="number" id="number2" placeholder="Введите второе число" step="any">
+        </div>
+
+        <button onclick="calculate()">Вычислить сумму</button>
+
+        <div class="result-container" id="resultContainer">
+            <div class="result-label">Результат</div>
+            <div class="result-value" id="result">—</div>
+        </div>
+    </div>
+
+    <script>
+        // Функция для вычисления суммы
+        function calculate() {
+            const num1Input = document.getElementById('number1');
+            const num2Input = document.getElementById('number2');
+            const resultElement = document.getElementById('result');
+            const resultContainer = document.getElementById('resultContainer');
+
+            // Получаем значения из полей ввода
+            const num1 = parseFloat(num1Input.value);
+            const num2 = parseFloat(num2Input.value);
+
+            // Проверка на корректность ввода
+            if (isNaN(num1) || isNaN(num2)) {
+                resultElement.textContent = 'Ошибка!';
+                resultContainer.classList.remove('show');
+                return;
+            }
+
+            // Вычисляем сумму
+            const sum = num1 + num2;
+
+            // Отображаем результат
+            resultElement.textContent = sum;
+            resultContainer.classList.add('show');
+
+            // Добавляем анимацию
+            resultContainer.classList.add('animate');
+            setTimeout(() => {
+                resultContainer.classList.remove('animate');
+            }, 500);
+        }
+
+        // Добавляем возможность вычисления по нажатию Enter
+        document.getElementById('number1').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculate();
+            }
+        });
+
+        document.getElementById('number2').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculate();
+            }
+        });
+
+        // Автоматическое вычисление при вводе (опционально)
+        document.getElementById('number1').addEventListener('input', autoCalculate);
+        document.getElementById('number2').addEventListener('input', autoCalculate);
+
+        function autoCalculate() {
+            const num1 = parseFloat(document.getElementById('number1').value);
+            const num2 = parseFloat(document.getElementById('number2').value);
+
+            if (!isNaN(num1) && !isNaN(num2)) {
+                calculate();
+            }
+        }
+    </script>
+</body>
+</html>
